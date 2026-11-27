@@ -1,31 +1,55 @@
 export function timeAgo(timestamp) {
-  if (!timestamp) return "Unknown";
+    if (!timestamp) return "Unknown";
 
-  const now = new Date();
-  const diffInSeconds = Math.floor((now - new Date(timestamp)) / 1000);
+    const date = new Date(timestamp);
+    const now = new Date();
 
-  // 0–59 seconds → show "Just now"
-  if (diffInSeconds < 60) return "Just now";
+    const diffInSeconds = Math.floor((now - date) / 1000);
+    const diffInHours = diffInSeconds / 3600;
+    const diffInDays = diffInSeconds / 86400;
 
-  const intervals = {
-    year: 31536000,
-    month: 2592000,
-    week: 604800,
-    day: 86400,
-    hour: 3600,
-    minute: 60,
-  };
+    // Less than 1 hour: Your old logic
+    if (diffInSeconds < 3600) {
+        if (diffInSeconds < 60) return "Just now";
 
-  for (const [unit, value] of Object.entries(intervals)) {
-    const count = Math.floor(diffInSeconds / value);
-    if (count >= 1) {
-      if (count === 1) return `1 ${unit} ago`;
-      return `${count} ${unit}s ago`;
+        const minutes = Math.floor(diffInSeconds / 60);
+        return `${minutes} minutes ago`;
     }
-  }
 
-  return "Just now";
+    // Format time (8:30 PM)
+    const time = date.toLocaleTimeString("en-IN", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+    });
+
+    // 1–23 hours
+    if (diffInHours < 24) {
+        return `today at ${time}`;
+    }
+
+    // Yesterday
+    if (diffInDays < 2) {
+        return `yesterday at ${time}`;
+    }
+
+    // 2–6 days
+    if (diffInDays < 7) {
+        const day = date.toLocaleDateString("en-IN", {
+            weekday: "long"
+        });
+
+        return `${day} at ${time}`;
+    }
+
+    // 7+ days
+    const formattedDate = date.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+
+    return `${formattedDate}`;
 }
-
 
 

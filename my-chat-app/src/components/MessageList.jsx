@@ -533,7 +533,7 @@ const MessageList = () => {
               >
 
 
-                {m.replyTo && (
+                {m.replyTo && !m.isDeletedForEveryone  && (
                   <div
                     className="border-start ps-1 my-1"
                     style={{ fontSize: "0.8rem", color: "#555", userSelect: "none" }}

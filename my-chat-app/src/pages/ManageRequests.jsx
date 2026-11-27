@@ -28,7 +28,7 @@ const ManageRequests = () => {
         username,
         filters: {
           directions: {
-            received: ["pending", "accepted"], // you can dynamically update these later
+            received: ["pending"], // you can dynamically update these later
             sent: ["pending", "rejected"],
           },
         },

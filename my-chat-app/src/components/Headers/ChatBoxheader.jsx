@@ -16,20 +16,29 @@ const ChatBoxheader = () => {
     const [lastSeenState, setLastSeenState] = useState(null);
 
     useEffect(() => {
-        if (!CorelastSeenState) return;
+    if (!CorelastSeenState) {
+        setLastSeenState("Unknown");
+        return;
+    }
 
-        // 1) Update immediately
+    const updateLastSeen = () => {
         setLastSeenState(timeAgo(CorelastSeenState));
+    };
 
-        // 2) Update every 1 minute
-        const interval = setInterval(() => {
-            setLastSeenState(timeAgo(CorelastSeenState));
-        }, 60000);
+    // Update immediately
+    updateLastSeen();
 
-        // 3) Cleanup interval on unmount or lastSeen change
-        return () => clearInterval(interval);
+    // Check if less than 1 hour
+    const diff = Date.now() - new Date(CorelastSeenState).getTime();
 
-    }, [CorelastSeenState]);
+    if (diff >= 3600000) return;
+
+    // Update every minute only under 1 hour
+    const interval = setInterval(updateLastSeen, 60000);
+
+    return () => clearInterval(interval);
+
+}, [CorelastSeenState]);
 
     const onClose = () => {
         dispatch(selectConnection(null))

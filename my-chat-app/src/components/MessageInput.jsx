@@ -131,10 +131,10 @@ const MessageInput = () => {
         match: true,
       }));
 
-// const input = document.getElementById("chat-input-box");
-// if (input) {
-//   input.style.height = "36px";
-// }
+      // const input = document.getElementById("chat-input-box");
+      // if (input) {
+      //   input.style.height = "36px";
+      // }
       dispatch(cancelEdit());
 
     }
@@ -154,7 +154,7 @@ const MessageInput = () => {
       const input = document.getElementById("chat-input-box");
       if (input) {
         input.focus();
-        
+
         if (edit) {
           console.log("Setting edit text:", edit);
           setText(edit.text);
@@ -164,13 +164,13 @@ const MessageInput = () => {
   }, [isReplying, edit]);
 
   useEffect(() => {
-  const input = document.getElementById("chat-input-box");
+    const input = document.getElementById("chat-input-box");
 
-  if (input) {
-    input.style.height = "auto";
-    input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
-  }
-}, [text]);
+    if (input) {
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+    }
+  }, [text]);
 
   const handleChange = (e) => {
     setText(e.target.value);
@@ -201,10 +201,11 @@ const MessageInput = () => {
       handleSend(text.trim(), isReplying?.id || null); // ✔ send reply reference
     }
     setText("");
-const input = document.getElementById("chat-input-box");
-if (input) {
-  input.style.height = "36px";
-}
+    // const input = document.getElementById("chat-input-box");
+    // if (input) {
+
+    //   input.style.height = "36px";
+    // }
     // ✔ stop typing indicator immediately
     typingRef.current = false;
     handleTyping(false);
@@ -255,7 +256,7 @@ if (input) {
         )}
 
         {/* ⭐ INPUT ROW */}
-        <div style={{ display: "flex", padding: "0px",alignItems:'end' }}>
+        <div style={{ display: "flex", padding: "0px", alignItems: 'end' }}>
           <textarea
             id="chat-input-box"
             // type="text"
